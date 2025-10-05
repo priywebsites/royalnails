@@ -24,24 +24,24 @@
   --ring: hsl(20, 14.3%, 4.1%);
   --radius: 0.5rem;
 
-  /* Premium Barbershop Colors */
-  --premium-black: hsl(0, 0%, 8%);
-  --luxury-gray: hsl(0, 0%, 96%);
-  --soft-gray: hsl(0, 0%, 92%);
-  --medium-gray: hsl(0, 0%, 88%);
-  --light-gray: hsl(0, 0%, 99%);
+  /* Spa & Nail Salon Colors */
+  --spa-cream: hsl(28, 45%, 95%);
+  --spa-beige: hsl(30, 20%, 88%);
+  --spa-sand: hsl(35, 25%, 82%);
+  --spa-blue: hsl(200, 60%, 65%);
+  --spa-blue-dark: hsl(200, 50%, 45%);
+  --spa-teal: hsl(180, 40%, 55%);
+  --spa-lavender: hsl(250, 30%, 75%);
+  --spa-rose: hsl(340, 50%, 85%);
+  --neutral-light: hsl(0, 0%, 98%);
+  --neutral-soft: hsl(0, 0%, 94%);
+  --neutral-medium: hsl(0, 0%, 85%);
   --pure-white: hsl(0, 0%, 100%);
-  --accent-red: hsl(0, 70%, 55%);
-  --bright-red: hsl(0, 75%, 65%);
-  --accent-blue: hsl(220, 70%, 55%);
-  --bright-blue: hsl(220, 75%, 65%);
-  --steel-gray: hsl(210, 25%, 25%);
-  --silver-gray: hsl(0, 0%, 45%);
-  --charcoal: hsl(0, 0%, 20%);
-  --text-dark: hsl(0, 0%, 10%);
-  --text-light: hsl(0, 0%, 30%);
-  --gold: hsl(45, 100%, 60%);
-  --bright-gold: hsl(45, 100%, 70%);
+  --text-dark: hsl(0, 0%, 15%);
+  --text-medium: hsl(0, 0%, 35%);
+  --text-light: hsl(0, 0%, 55%);
+  --accent-gold: hsl(40, 70%, 60%);
+  --accent-rose-gold: hsl(15, 60%, 70%);
 }
 
 .dark {
@@ -82,24 +82,24 @@
 }
 
 @layer components {
-  .premium-gradient {
-    background: linear-gradient(135deg, var(--accent-red), var(--bright-red));
+  .spa-gradient {
+    background: linear-gradient(135deg, var(--spa-blue), var(--spa-teal));
   }
 
-  .blue-gradient {
-    background: linear-gradient(135deg, var(--accent-blue), var(--bright-blue));
+  .calm-gradient {
+    background: linear-gradient(135deg, var(--spa-cream), var(--spa-beige));
   }
 
   .animated-gradient {
-    background: linear-gradient(-45deg, var(--premium-black), var(--luxury-gray), var(--charcoal), var(--steel-gray));
+    background: linear-gradient(-45deg, var(--spa-cream), var(--neutral-light), var(--spa-beige), var(--spa-sand));
     background-size: 400% 400%;
     animation: gradientShift 8s ease infinite;
   }
 
   .hero-animated-bg {
-    background: radial-gradient(circle at 20% 30%, var(--luxury-gray) 0%, var(--premium-black) 40%),
-                radial-gradient(circle at 80% 70%, var(--charcoal) 0%, var(--premium-black) 50%),
-                linear-gradient(135deg, var(--premium-black) 0%, var(--luxury-gray) 100%);
+    background: radial-gradient(circle at 20% 30%, var(--spa-cream) 0%, var(--neutral-light) 40%),
+                radial-gradient(circle at 80% 70%, var(--spa-blue) 0%, var(--spa-teal) 50%),
+                linear-gradient(135deg, var(--neutral-light) 0%, var(--spa-beige) 100%);
     background-size: 200% 200%, 200% 200%, 100% 100%;
     animation: heroGradientShift 12s ease infinite;
   }
@@ -145,7 +145,7 @@
   }
 
   .accent-shine {
-    background: linear-gradient(90deg, var(--pure-white), var(--silver-gray), var(--accent-red), var(--pure-white));
+    background: linear-gradient(90deg, var(--pure-white), var(--spa-blue), var(--spa-teal), var(--pure-white));
     background-size: 300% 100%;
     animation: colorShine 4s linear infinite;
     -webkit-background-clip: text;
@@ -192,96 +192,88 @@
 }
 
 @layer utilities {
-  .text-premium-black {
-    color: var(--premium-black);
+  .text-spa-cream {
+    color: var(--spa-cream);
   }
 
-  .text-luxury-gray {
-    color: var(--luxury-gray);
+  .text-spa-blue {
+    color: var(--spa-blue);
   }
 
-  .text-soft-gray {
-    color: var(--soft-gray);
+  .text-spa-blue-dark {
+    color: var(--spa-blue-dark);
   }
 
-  .text-light-gray {
-    color: var(--light-gray);
+  .text-spa-teal {
+    color: var(--spa-teal);
   }
 
-  .text-accent-red {
-    color: var(--accent-red);
+  .text-neutral-medium {
+    color: var(--neutral-medium);
   }
 
-  .text-bright-red {
-    color: var(--bright-red);
+  .text-text-medium {
+    color: var(--text-medium);
   }
 
-  .text-accent-blue {
-    color: var(--accent-blue);
+  .text-text-light {
+    color: var(--text-light);
   }
 
-  .text-bright-blue {
-    color: var(--bright-blue);
+  .bg-spa-cream {
+    background-color: var(--spa-cream);
   }
 
-  .text-steel-gray {
-    color: var(--steel-gray);
+  .bg-spa-beige {
+    background-color: var(--spa-beige);
   }
 
-  .text-silver-gray {
-    color: var(--silver-gray);
+  .bg-spa-sand {
+    background-color: var(--spa-sand);
   }
 
-  .bg-premium-black {
-    background-color: var(--premium-black);
+  .bg-spa-blue {
+    background-color: var(--spa-blue);
   }
 
-  .bg-luxury-gray {
-    background-color: var(--luxury-gray);
+  .bg-spa-blue-dark {
+    background-color: var(--spa-blue-dark);
   }
 
-  .bg-soft-gray {
-    background-color: var(--soft-gray);
+  .bg-spa-teal {
+    background-color: var(--spa-teal);
   }
 
-  .bg-light-gray {
-    background-color: var(--light-gray);
+  .bg-spa-lavender {
+    background-color: var(--spa-lavender);
   }
 
-  .bg-accent-red {
-    background-color: var(--accent-red);
+  .bg-spa-rose {
+    background-color: var(--spa-rose);
   }
 
-  .bg-bright-red {
-    background-color: var(--bright-red);
+  .bg-neutral-light {
+    background-color: var(--neutral-light);
   }
 
-  .bg-accent-blue {
-    background-color: var(--accent-blue);
+  .bg-neutral-soft {
+    background-color: var(--neutral-soft);
   }
 
-  .bg-bright-blue {
-    background-color: var(--bright-blue);
+  .bg-neutral-medium {
+    background-color: var(--neutral-medium);
   }
 
-  .bg-steel-gray {
-    background-color: var(--steel-gray);
+  .border-spa-blue {
+    border-color: var(--spa-blue);
   }
 
-  .bg-silver-gray {
-    background-color: var(--silver-gray);
+  .border-spa-teal {
+    border-color: var(--spa-teal);
   }
 
-  .border-luxury-gray {
-    border-color: var(--luxury-gray);
-  }
-
-  .border-accent-red {
-    border-color: var(--accent-red);
-  }
-
-  .border-accent-blue {
-    border-color: var(--accent-blue);
+  .border-neutral-medium {
+    border-color: var(--neutral-medium);
   }
 }
 
@@ -477,16 +469,16 @@
   background-clip: text;
 }
 
-.text-gold {
-  color: var(--gold);
+.text-accent-gold {
+  color: var(--accent-gold);
 }
 
-.from-gold {
-  --tw-gradient-from: var(--gold);
+.from-accent-gold {
+  --tw-gradient-from: var(--accent-gold);
 }
 
-.to-bright-gold {
-  --tw-gradient-to: var(--bright-gold);
+.to-accent-rose-gold {
+  --tw-gradient-to: var(--accent-rose-gold);
 }
 
 .slide-in-bounce {

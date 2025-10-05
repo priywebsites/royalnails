@@ -1,48 +1,48 @@
 import { motion } from "framer-motion";
-import { Phone, Scissors, Zap, Sparkles, Crown, Users, Paintbrush } from "lucide-react";
+import { Phone, Sparkles, HandIcon, PaintbrushIcon, ScissorsIcon } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "wouter";
 
-const services = [
-  {
-    name: "Classic Fade",
-    description: "Perfect blend from long to short, tailored to your style",
-    price: 35,
-    icon: Scissors
-  },
-  {
-    name: "Skin Fade",
-    description: "Ultra-precise fade down to the skin for a clean finish",
-    price: 40,
-    icon: Zap
-  },
-  {
-    name: "Beard Trim & Style",
-    description: "Expert beard shaping and maintenance for the perfect look",
-    price: 25,
-    icon: Sparkles
-  },
-  {
-    name: "Hot Towel Shave",
-    description: "Traditional straight razor shave with premium hot towel treatment",
-    price: 45,
-    icon: Crown
-  },
-  {
-    name: "Designer Cut",
-    description: "Custom styling and cut designed specifically for you",
-    price: 50,
-    icon: Paintbrush
-  },
-  {
-    name: "Premium Nail Service",
-    description: "Complete nail care including trimming, filing, and polish",
-    price: 30,
-    icon: Users
-  }
-];
+type Service = {
+  id: string;
+  name: string;
+  category: string;
+  durationMinutes: number;
+  priceFrom: number;
+  description: string | null;
+  featured: boolean;
+  active: boolean;
+  sortOrder: number;
+};
+
+const categoryInfo = {
+  featured: { name: "Featured", icon: Sparkles, description: "Special group bookings" },
+  "mani-pedi": { name: "Mani / Pedi", icon: HandIcon, description: "Nail care services" },
+  "nail-extension": { name: "Nail Extensions", icon: PaintbrushIcon, description: "Enhancements and extensions" },
+  additional: { name: "Additional Services", icon: ScissorsIcon, description: "Add-ons and extras" },
+  waxing: { name: "Waxing", icon: Sparkles, description: "Hair removal services" },
+};
 
 export default function ServicesSection() {
+  const { data: services, isLoading } = useQuery({
+    queryKey: ["services"],
+    queryFn: async () => {
+      const response = await fetch("/api/services");
+      if (!response.ok) throw new Error("Failed to fetch services");
+      return response.json() as Promise<Service[]>;
+    },
+  });
+
+  const groupedServices = services?.reduce((acc, service) => {
+    if (!acc[service.category]) {
+      acc[service.category] = [];
+    }
+    acc[service.category].push(service);
+    return acc;
+  }, {} as Record<string, Service[]>) || {};
+
   return (
-    <section id="services" className="py-20 bg-gradient-to-bl from-pure-white via-light-gray to-luxury-gray">
+    <section id="services" className="py-20 bg-gradient-to-bl from-pure-white via-neutral-light to-spa-cream">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
           className="text-center mb-16 scroll-reveal"
@@ -52,122 +52,112 @@ export default function ServicesSection() {
           viewport={{ once: true }}
         >
           <motion.h2 
-            className="text-4xl md:text-5xl font-bold mb-4 floating-element"
+            className="text-4xl md:text-5xl font-bold mb-4"
             whileHover={{ scale: 1.02 }}
           >
-            Our <span className="accent-shine">Premium</span> Services
+            Our <span className="bg-gradient-to-r from-spa-blue to-spa-teal bg-clip-text text-transparent">Services</span>
           </motion.h2>
-          <p className="text-xl text-text-light max-w-2xl mx-auto">
-            Experience excellence with our expertly crafted grooming services
+          <p className="text-xl text-text-medium max-w-2xl mx-auto">
+            Professional nail care and waxing services in a clean, comfortable environment
+          </p>
+          <p className="text-sm text-text-light mt-2">
+            All times shown in Winnipeg time (America/Winnipeg)
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => {
-            const IconComponent = service.icon;
-            return (
-              <motion.div
-                key={service.name}
-                className="service-card-hover bg-gradient-to-br from-pure-white to-luxury-gray backdrop-blur-sm border border-steel-gray/10 rounded-3xl p-8 text-center relative overflow-hidden shadow-2xl magnetic-pull"
-                initial={{ opacity: 0, y: 80, rotateX: -25, scale: 0.8 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
-                transition={{ duration: 1, delay: index * 0.1, ease: "easeOut" }}
-                viewport={{ once: true }}
-                whileHover={{ 
-                  y: -20, 
-                  rotateX: 8,
-                  rotateY: 5,
-                  scale: 1.05,
-                  boxShadow: "0 30px 60px rgba(0,0,0,0.08)"
-                }}
-              >
-                <motion.div 
-                  className="absolute inset-0 bg-gradient-to-br from-steel-gray/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                />
-                
-                <motion.div 
-                  className="relative z-10"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 0.5, delay: index * 0.15 + 0.3 }}
+        {isLoading ? (
+          <div className="text-center py-20">
+            <div className="inline-block w-12 h-12 border-4 border-spa-blue border-t-transparent rounded-full animate-spin"></div>
+          </div>
+        ) : (
+          <div className="space-y-16">
+            {Object.entries(groupedServices).map(([category, categoryServices]) => {
+              const info = categoryInfo[category as keyof typeof categoryInfo];
+              const IconComponent = info?.icon || Sparkles;
+
+              return (
+                <motion.div
+                  key={category}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6 }}
                   viewport={{ once: true }}
                 >
-                  <motion.div 
-                    className="w-20 h-20 mx-auto mb-6 bg-gradient-to-br from-steel-gray to-charcoal rounded-2xl flex items-center justify-center"
-                    whileHover={{ 
-                      scale: 1.1, 
-                      rotate: 5,
-                      background: "linear-gradient(to bottom right, var(--accent-red), var(--steel-gray))"
-                    }}
-                    animate={{
-                      y: [0, -5, 0],
-                    }}
-                    transition={{
-                      y: { duration: 3, repeat: Infinity, delay: index * 0.5 }
-                    }}
-                  >
-                    <IconComponent size={32} className="text-pure-white" />
-                  </motion.div>
+                  <div className="flex items-center gap-3 mb-8">
+                    <div className="p-3 bg-spa-blue/10 rounded-xl">
+                      <IconComponent className="w-6 h-6 text-spa-blue" />
+                    </div>
+                    <div>
+                      <h3 className="text-2xl font-bold text-text-dark">{info?.name || category}</h3>
+                      <p className="text-sm text-text-light">{info?.description}</p>
+                    </div>
+                  </div>
+
+                  <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {categoryServices.map((service, index) => (
+                      <motion.div
+                        key={service.id}
+                        className="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 border border-neutral-medium/20"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.4, delay: index * 0.05 }}
+                        viewport={{ once: true }}
+                        whileHover={{ y: -4 }}
+                      >
+                        <div className="flex justify-between items-start mb-3">
+                          <h4 className="text-lg font-semibold text-text-dark">{service.name}</h4>
+                          <div className="flex flex-col items-end">
+                            <span className="text-xs text-text-light">{service.durationMinutes} min</span>
+                          </div>
+                        </div>
+                        
+                        {service.description && (
+                          <p className="text-sm text-text-medium mb-4">{service.description}</p>
+                        )}
+                        
+                        <div className="flex justify-between items-center pt-4 border-t border-neutral-medium/20">
+                          <span className="text-xl font-bold text-spa-blue">
+                            from CA${(service.priceFrom / 100).toFixed(2)}
+                          </span>
+                          
+                          {service.featured ? (
+                            <a
+                              href="tel:+12046677757"
+                              className="px-4 py-2 bg-spa-teal text-white rounded-full text-sm font-semibold hover:bg-spa-blue-dark transition-colors inline-flex items-center gap-2"
+                            >
+                              <Phone size={16} />
+                              Call to Book
+                            </a>
+                          ) : (
+                            <Link href={`/book/${service.id}`} className="px-4 py-2 bg-spa-blue text-white rounded-full text-sm font-semibold hover:bg-spa-blue-dark transition-colors inline-block">
+                              Book Service
+                            </Link>
+                          )}
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
                 </motion.div>
-                
-                <motion.h3 
-                  className="text-2xl font-bold mb-4 text-text-dark"
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.15 + 0.4 }}
-                  viewport={{ once: true }}
-                >
-                  {service.name}
-                </motion.h3>
-                
-                <motion.p 
-                  className="text-text-light mb-6"
-                  initial={{ opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  transition={{ duration: 0.6, delay: index * 0.15 + 0.5 }}
-                  viewport={{ once: true }}
-                >
-                  {service.description}
-                </motion.p>
-                
-                <motion.div 
-                  className="text-3xl font-bold text-accent-red"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  transition={{ duration: 0.5, delay: index * 0.15 + 0.6 }}
-                  viewport={{ once: true }}
-                  whileHover={{ scale: 1.1 }}
-                >
-                  ${service.price}
-                </motion.div>
-                
-                <motion.div 
-                  className="absolute bottom-0 left-0 w-full h-1 bg-gradient-to-r from-accent-red to-steel-gray"
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
-                  transition={{ duration: 0.8, delay: index * 0.15 + 0.7 }}
-                  viewport={{ once: true }}
-                />
-              </motion.div>
-            );
-          })}
-        </div>
+              );
+            })}
+          </div>
+        )}
 
         <motion.div 
-          className="text-center mt-12"
+          className="text-center mt-16"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.3 }}
           viewport={{ once: true }}
         >
           <motion.a 
-            href="tel:+14025021337" 
-            className="premium-gradient text-premium-black px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2 hover:shadow-lg transition-all duration-300"
+            href="tel:+12046677757" 
+            className="spa-gradient text-white px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center gap-2 hover:shadow-lg transition-all duration-300"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
             <Phone size={20} />
-            Book Your Service
+            Call for Questions
           </motion.a>
         </motion.div>
       </div>

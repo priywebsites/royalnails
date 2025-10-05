@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
+import { Sparkles } from "lucide-react";
 
 export default function Navigation() {
   const [scrolled, setScrolled] = useState(false);
@@ -22,7 +23,7 @@ export default function Navigation() {
 
   return (
     <motion.nav 
-      className={`fixed top-0 w-full z-50 backdrop-blur-md border-b border-steel-gray/20 transition-all duration-300 ${
+      className={`fixed top-0 w-full z-50 backdrop-blur-md border-b border-spa-blue/20 transition-all duration-300 ${
         scrolled ? 'bg-pure-white/95' : 'bg-pure-white/85'
       }`}
       initial={{ y: -100, opacity: 0 }}
@@ -36,9 +37,9 @@ export default function Navigation() {
             whileHover={{ scale: 1.05 }}
           >
             <div className="flex items-center space-x-3 cursor-pointer" onClick={() => scrollToSection('hero')}>
-              <img src="/logo.png" alt="King Barbershop" className="h-10 w-auto" />
-              <h1 className="text-2xl font-bold accent-shine">
-                KING BARBERSHOP
+              <Sparkles className="h-8 w-8 text-spa-blue" />
+              <h1 className="text-2xl font-bold bg-gradient-to-r from-spa-blue to-spa-teal bg-clip-text text-transparent">
+                Gentle Nails
               </h1>
             </div>
           </motion.div>
@@ -48,21 +49,20 @@ export default function Navigation() {
               {[
                 { name: 'Home', id: 'hero' },
                 { name: 'Services', id: 'services' },
-                { name: 'Our Work', id: 'work' },
                 { name: 'About', id: 'about' },
                 { name: 'Reviews', id: 'reviews' },
-                { name: 'Find Us', id: 'contact' }
+                { name: 'Contact', id: 'contact' }
               ].map((item) => (
                 <motion.button
                   key={item.id}
                   onClick={() => scrollToSection(item.id)}
-                  className="text-text-dark hover:text-accent-red transition-colors duration-300 font-medium relative group"
+                  className="text-text-dark hover:text-spa-blue transition-colors duration-300 font-medium relative group"
                   whileHover={{ y: -2 }}
                   whileTap={{ y: 0 }}
                 >
                   {item.name}
                   <motion.div 
-                    className="absolute bottom-0 left-0 w-0 h-0.5 bg-accent-red group-hover:w-full transition-all duration-300"
+                    className="absolute bottom-0 left-0 w-0 h-0.5 bg-spa-blue group-hover:w-full transition-all duration-300"
                     whileHover={{ width: "100%" }}
                   />
                 </motion.button>
@@ -71,12 +71,12 @@ export default function Navigation() {
           </div>
           
           <motion.a 
-            href="tel:+14025021337" 
-            className="bg-accent-red text-pure-white px-6 py-2 rounded-full font-semibold text-sm hover:shadow-lg hover:bg-bright-red transition-all duration-300"
+            href="tel:+12046677757" 
+            className="bg-spa-blue text-pure-white px-6 py-2 rounded-full font-semibold text-sm hover:shadow-lg hover:bg-spa-blue-dark transition-all duration-300"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
-            Book Now
+            Call to Book
           </motion.a>
         </div>
       </div>

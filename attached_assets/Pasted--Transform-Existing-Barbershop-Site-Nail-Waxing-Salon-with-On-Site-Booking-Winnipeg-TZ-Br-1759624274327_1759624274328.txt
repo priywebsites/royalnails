@@ -1,0 +1,125 @@
+# Transform Existing Barbershop Site → Nail & Waxing Salon with On-Site Booking (Winnipeg TZ)
+
+## Brand & Business Info (use verbatim)
+- **Business name:** Gentle Nails by Royal Nails (aka “Gentle Nails”)
+- **Address:** 799 McLeod Ave, Winnipeg, MB R2G 0Y4, Canada
+- **Phone:** +1 (204) 667-7757
+- **Canonical Time Zone (MANDATORY):** America/Winnipeg
+- **Hours (ALREADY in Winnipeg time; display as-is):**
+  - Monday: 10:00 AM – 6:00 PM
+  - Tuesday: 10:00 AM – 6:00 PM
+  - Wednesday: 10:00 AM – 6:00 PM
+  - Thursday: 10:00 AM – 6:00 PM
+  - Friday: 10:00 AM – 6:00 PM
+  - Saturday: 9:30 AM – 5:30 PM
+  - Sunday: 11:00 AM – 4:00 PM
+
+## Goals (behavior only; no external booking link)
+1) Replace barbershop visuals with a clean, spa-like **nail salon** theme (new colors, typography, imagery).  
+2) Add **per-service “Book Service” buttons** that open an **availability calendar** for that service.  
+3) **Featured services are phone-only:** show **“Call to Book”** button that opens the dialer to +1 (204) 667-7757; **do not** show an online calendar for featured items.  
+4) **All booking logic uses America/Winnipeg time** for generating, storing, and displaying appointment times — regardless of the visitor’s location.  
+5) Show **time slots only within business hours** for the selected day; **slot size = service duration** (e.g., 5-min service → 5-min slots).  
+6) Prevent double-booking: booking blocks the slot immediately site-wide.  
+7) Booking form requires **Customer Name** + **Phone Number**; on success, show on-site confirmation and send **SMS** to **customer** and **owner**.  
+8) Add **Owner Login** + **Owner Dashboard** to view, filter, cancel, and reschedule bookings.  
+9) Keep current build/deploy setup; minimal structural changes.
+
+## Information Architecture / Pages
+- **Home:** Spa hero (headline, subhead, primary buttons: “View Services” and “Call Now”), benefits (Hygienic care, Experienced techs, Kid-friendly, Easy parking), featured categories/services, testimonials snippet, hours & map in footer.
+- **Services:** Categories with cards; each service shows **Name · Duration · Price**.  
+  - Non-featured services: **“Book Service”** → opens service-specific calendar.  
+  - Featured services: **“Call to Book”** → tel:+12046677757 (no calendar).
+- **Book (/book/:serviceId):** Date picker + Winnipeg-time slots generated from hours & the selected service duration; checkout (Name, Phone) → confirmation + SMS.
+- **Owner Login (/owner/login):** Email + password.
+- **Owner Dashboard (/owner):** Table/calendar of upcoming bookings; actions: **Cancel**, **Reschedule**; filters by date, service, status; “Today” quick view.
+- **Contact/About:** Short bio, address, phone, **hours (Winnipeg time)**, embedded Google Map, “Call Now” button.
+- **404:** Friendly page with links to Services & Home.
+
+## Visual & Content Guidelines
+- **Theme:** Soft neutrals with calm spa blues; accessible contrast.
+- **Typography:** Modern sans-serif for UI; elegant display font for headings.
+- **Imagery:** Remove all barbershop pics; replace with spa/nails imagery (manicure stations, polish, clean textures).
+- **Copy (suggested):**
+  - **H1:** “Nails & Waxing, Done Gently.”
+  - **Subhead:** “Comfortable care, clean finishes, kid-friendly — book your next appointment in minutes.”
+  - **Buttons:** “Book Service”, “Call to Book”, “View Services”, “Call Now”
+
+## Services & Pricing (categorize exactly; “from” where stated)
+
+### Featured / Booking  _(PHONE ONLY — show “Call to Book”, no online calendar)_
+- Booking for 2 or more at the same time · 5 min · **Free**
+
+### Mani / Pedi
+- Regular Manicure · 30 min · **from CA$25**
+- Shellac Manicure · 20 min · **from CA$35**
+- Sugar Pedicure · 25 min · **from CA$37**
+- Shellac Pedicure · 20 min · **from CA$45**
+- Regular Manicure + Pedicure (combo) · 60 min · **from CA$48**
+- Shellac Manicure + Pedicure (combo) · 45 min · **from CA$80**
+
+### Nail Extension
+- Dip Powder Nails — New Set · 30 min · **from CA$55**
+- Acrylic Nails — Full Set · 45 min · **from CA$55**
+- Acrylic Nails — Fill · 30 min · **from CA$50**
+- Gel Fill · 30 min · **from CA$60**
+
+### Additional / Add-ons
+- Shellac Removal · 5 min · **from CA$12**
+- Hand Nail Cut · 10 min · **from CA$12**
+- Designs · 5 min · **from CA$7**
+- French Nails · (time n/a) · **from CA$10**
+
+### Waxing
+- Brazilian Waxing · 30 min · **from CA$55**
+- Bikini Waxing · 10 min · **from CA$35**
+- Full Leg Waxing · 10 min · **from CA$55**
+- Half Leg Wax · 10 min · **from CA$35**
+- Underarm Waxing · 15 min · **from CA$25**
+- Full Face Wax · 10 min · **from CA$40**
+- Chin Wax · 5 min · **from CA$13**
+- Upper Lip Waxing · 5 min · **from CA$10**
+- Eyebrows · 5 min · **from CA$13**
+- Full Arm Waxing · 10 min · **from CA$45**
+- Half Arm · 10 min · **from CA$30**
+
+## Booking Logic (strict Winnipeg time)
+- **Canonical TZ:** America/Winnipeg for **all** calculations and storage.  
+  - Display times with a clear label: “All times shown in Winnipeg (America/Winnipeg).”
+  - If a visitor is outside Winnipeg, **do NOT** auto-convert — always show Winnipeg time.  
+- **Hours-aware:** Use the store hours above (already Winnipeg time) to bound the day’s slots.
+- **Duration-aware:** Slot grid step equals the selected service’s duration (e.g., 20-min service → :00/:20/:40).
+- **No double booking:** Hide/disable overlapping slots with existing ‘booked’ appointments.
+- **Validation:** Disallow past times; require Name + Phone; show clear errors.
+- **Confirmation & SMS:** On success, show confirmation and send SMS to **customer** and **owner** (Winnipeg time in message).
+
+## Owner Area (requirements)
+- **Login:** Email + password; secure session; logout.
+- **Dashboard:** Upcoming bookings (customer name, phone, service, start time, end time, status); filters by date/service/status; actions to **Cancel** or **Reschedule**.
+- **Today view:** Remaining slots by service (in Winnipeg time), next appointments, booking count.
+- **Audit:** Keep a simple log of admin actions (cancel/reschedule).
+
+## Theme Changes
+- Replace barbershop imagery with spa/nails visuals.
+- Palette: soft neutrals + spa blue accents; accessible contrast, clear focus states.
+- Responsive layout from 360px → 1440px+.
+
+## SEO & Local
+- Update titles/meta to brand + “Winnipeg, MB”.
+- Add `LocalBusiness` JSON-LD with name, address, phone, **hours**, and note that all appointments operate on **America/Winnipeg** time.
+- Add `Service` schema entries by category if possible.
+
+## Acceptance Criteria
+- ✅ Every service appears with **name · duration · price** and the correct CTA:
+  - Featured category shows **“Call to Book”** only (no online calendar).
+  - All other services show **“Book Service”** with a service-specific calendar.
+- ✅ All times generated, stored, and displayed in **America/Winnipeg** time only (no auto-conversion).
+- ✅ Booking requires **Name** + **Phone**; confirmation page appears and **SMS** sent to **customer** and **owner** with Winnipeg-time details.
+- ✅ Booked slots are **blocked** immediately; double-booking is prevented.
+- ✅ **Owner Login** works; dashboard lists upcoming bookings with **Cancel** and **Reschedule** (and updates availability).
+- ✅ Barber content fully removed; site uses nail-salon theme, fonts, imagery.
+- ✅ Contact section shows **address, phone, hours (Winnipeg time)**, and an embedded map.
+- ✅ Lighthouse a11y ≥ 95; mobile performance ≥ 90.
+
+---
+**Action:** Apply this prompt, replace assets, implement the booking behavior with Winnipeg-time enforcement, and remove any external booking links.

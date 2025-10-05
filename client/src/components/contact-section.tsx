@@ -1,121 +1,122 @@
 import { motion } from "framer-motion";
 import { MapPin, Phone, Clock } from "lucide-react";
 
+const hours = [
+  { day: "Monday", time: "10:00 AM – 6:00 PM" },
+  { day: "Tuesday", time: "10:00 AM – 6:00 PM" },
+  { day: "Wednesday", time: "10:00 AM – 6:00 PM" },
+  { day: "Thursday", time: "10:00 AM – 6:00 PM" },
+  { day: "Friday", time: "10:00 AM – 6:00 PM" },
+  { day: "Saturday", time: "9:30 AM – 5:30 PM" },
+  { day: "Sunday", time: "11:00 AM – 4:00 PM" },
+];
+
 export default function ContactSection() {
   return (
-    <section id="contact" className="py-20 bg-gradient-to-bl from-pure-white via-light-gray to-luxury-gray">
+    <section id="contact" className="py-20 bg-gradient-to-bl from-spa-cream via-neutral-light to-pure-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div 
-          className="text-center mb-16 scroll-reveal"
-          initial={{ opacity: 0, y: 50 }}
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
           viewport={{ once: true }}
         >
           <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            Find <span className="accent-shine">Us</span>
+            Visit <span className="bg-gradient-to-r from-spa-blue to-spa-teal bg-clip-text text-transparent">Us</span>
           </h2>
-          <p className="text-xl text-text-light max-w-2xl mx-auto">
-            Visit us at our premium location in Omaha
+          <p className="text-xl text-text-medium max-w-2xl mx-auto">
+            Located in Winnipeg, MB. We're here to serve you!
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-16">
-          <motion.div 
-            className="scroll-reveal"
-            initial={{ opacity: 0, x: -50 }}
+        <div className="grid lg:grid-cols-2 gap-12">
+          <motion.div
+            className="space-y-8"
+            initial={{ opacity: 0, x: -30 }}
             whileInView={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="bg-pure-white p-8 rounded-3xl border border-steel-gray/20 shadow-lg">
-              <h3 className="text-2xl font-bold mb-6 text-text-dark">Contact Information</h3>
-              
-              <div className="space-y-6">
-                <motion.div 
-                  className="flex items-center"
-                  whileHover={{ x: 10 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <MapPin className="text-accent-blue w-6 h-6 mr-4" />
-                  <div>
-                    <div className="font-semibold text-text-dark">Address</div>
-                    <div className="text-text-light">5105 Center St, Omaha, NE 68106</div>
-                  </div>
-                </motion.div>
-                
-                <motion.div 
-                  className="flex items-center"
-                  whileHover={{ x: 10 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Phone className="text-accent-red w-6 h-6 mr-4" />
-                  <div>
-                    <div className="font-semibold text-text-dark">Phone</div>
-                    <a 
-                      href="tel:+14025021337" 
-                      className="text-accent-red hover:text-bright-red transition-colors"
-                    >
-                      (402) 502-1337
-                    </a>
-                  </div>
-                </motion.div>
-                
-                <motion.div 
-                  className="flex items-start"
-                  whileHover={{ x: 10 }}
-                  transition={{ duration: 0.2 }}
-                >
-                  <Clock className="text-accent-blue w-6 h-6 mr-4 mt-1" />
-                  <div>
-                    <div className="font-semibold text-text-dark mb-2">Hours</div>
-                    <div className="text-text-light space-y-1">
-                      <div>Monday - Sunday</div>
-                      <div>9:00 AM - 7:30 PM</div>
-                    </div>
-                  </div>
-                </motion.div>
+            <div className="bg-white rounded-2xl p-8 shadow-lg">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="p-3 bg-spa-blue/10 rounded-xl">
+                  <MapPin className="w-6 h-6 text-spa-blue" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-2 text-text-dark">Address</h3>
+                  <p className="text-text-medium">
+                    799 McLeod Ave<br />
+                    Winnipeg, MB R2G 0Y4<br />
+                    Canada
+                  </p>
+                </div>
               </div>
 
-              <motion.div 
-                className="mt-8 pt-8 border-t border-luxury-gray"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                viewport={{ once: true }}
+              <div className="flex items-start gap-4 mb-6">
+                <div className="p-3 bg-spa-teal/10 rounded-xl">
+                  <Phone className="w-6 h-6 text-spa-teal" />
+                </div>
+                <div>
+                  <h3 className="text-xl font-bold mb-2 text-text-dark">Phone</h3>
+                  <a 
+                    href="tel:+12046677757"
+                    className="text-spa-blue hover:text-spa-blue-dark text-lg font-semibold"
+                  >
+                    +1 (204) 667-7757
+                  </a>
+                </div>
+              </div>
+
+              <motion.a
+                href="tel:+12046677757"
+                className="block w-full bg-spa-blue text-white text-center px-6 py-4 rounded-full font-semibold hover:bg-spa-blue-dark transition-colors"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
               >
-                <motion.a 
-                  href="tel:+14025021337" 
-                  className="premium-gradient text-premium-black px-8 py-4 rounded-full font-semibold text-lg inline-flex items-center w-full justify-center gap-2 hover:shadow-lg transition-all duration-300"
-                  whileHover={{ scale: 1.05, y: -2 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Phone size={20} />
-                  Call to Book Now
-                </motion.a>
-              </motion.div>
+                Call Now
+              </motion.a>
+            </div>
+
+            <div className="bg-white rounded-2xl p-8 shadow-lg">
+              <div className="flex items-start gap-4 mb-6">
+                <div className="p-3 bg-spa-lavender/20 rounded-xl">
+                  <Clock className="w-6 h-6 text-spa-blue" />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-xl font-bold mb-4 text-text-dark">
+                    Hours <span className="text-sm font-normal text-text-light">(Winnipeg Time)</span>
+                  </h3>
+                  <div className="space-y-2">
+                    {hours.map((schedule) => (
+                      <div key={schedule.day} className="flex justify-between">
+                        <span className="text-text-dark font-medium">{schedule.day}</span>
+                        <span className="text-text-medium">{schedule.time}</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
             </div>
           </motion.div>
 
-          <motion.div 
-            className="scroll-reveal"
-            initial={{ opacity: 0, x: 50 }}
+          <motion.div
+            className="bg-white rounded-2xl overflow-hidden shadow-lg h-[600px]"
+            initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
+            transition={{ duration: 0.8 }}
             viewport={{ once: true }}
           >
-            <div className="bg-soft-gray p-4 rounded-3xl h-96">
-              <iframe 
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2999.123456789!2d-95.9931421!3d41.2409948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87938de9875fb695%3A0x77491acf843305dc!2sKing%20Barber%20Shop%20%26%20Nails!5e0!3m2!1sen!2sus!4v1673123456789!5m2!1sen!2sus" 
-                width="100%" 
-                height="100%" 
-                style={{ border: 0, borderRadius: '1rem' }}
-                allowFullScreen
-                loading="lazy" 
-                referrerPolicy="no-referrer-when-downgrade"
-                title="King Barber Shop & Nails Location"
-              />
-            </div>
+            <iframe
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2569.9999999999995!2d-97.1167!3d49.9167!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2z!5e0!3m2!1sen!2sca!4v1234567890123!5m2!1sen!2sca&q=799+McLeod+Ave,+Winnipeg,+MB+R2G+0Y4,+Canada"
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title="Gentle Nails Location"
+            ></iframe>
           </motion.div>
         </div>
       </div>
